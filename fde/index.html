@@ -3,278 +3,472 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Forward Deployed Engineer Roadmap: Step by Step | AidinSpace</title>
-<meta name="description" content="The complete step-by-step roadmap to becoming a Forward Deployed Engineer: 7 phases, 35 steps, exercises, checkpoints and projects. By AidinSpace.">
+<title>Forward Deployed Engineer Roadmap: The Complete Field Guide | AidinSpace</title>
+<meta name="description" content="The complete Forward Deployed Engineer roadmap: 7 phases and 35 deep steps, each with concepts, a learning path, a hands-on exercise, common mistakes, a real field scenario, a project and interview questions. By AidinSpace.">
+<meta property="og:title" content="Forward Deployed Engineer Roadmap: The Complete Field Guide">
+<meta property="og:description" content="7 phases, 35 steps, real field scenarios and projects. Go from your first script to your first 90 days as an FDE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f17;--panel:#111827;--panel2:#0f1522;--line:#1f2a3d;--text:#e6ebf5;--muted:#8a97ad;--accent:#5eead4;--accent2:#818cf8;--warn:#fbbf24;--done:#34d399;--r:14px}
+:root{
+  --bg:#070a14; --bg2:#0c1122; --card:rgba(19,26,48,.72); --card2:rgba(255,255,255,.035);
+  --line:rgba(148,163,184,.14); --text:#eef2fb; --soft:#c3cbe0; --muted:#8792ad;
+  --c1:#22d3ee; --c2:#a78bfa; --c3:#f472b6; --c4:#fbbf24; --ok:#34d399; --r:18px;
+  --grad:linear-gradient(100deg,#22d3ee 0%,#a78bfa 35%,#f472b6 65%,#fbbf24 100%);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
-a{color:var(--accent)}
-.top{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#0b0f17}
-.top .nm{font-weight:700;font-size:15px}
-.top .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.top .bar{width:140px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
-.top .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
-.top a.back{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
-@media(max-width:640px){.top .bar{width:70px}.top a.back{display:none}}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px 60px}
-.hero{padding:48px 0 28px}
-.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:8px 0 12px;max-width:860px}
-.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#c7d0e0;max-width:760px;font-size:17px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
-.fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.fact b{display:block;font-size:24px}
-.fact span{font-size:12.5px;color:var(--muted)}
-h2.sect{font-size:24px;margin:44px 0 6px}
-p.sub{color:var(--muted);margin-bottom:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.card .ic{font-size:24px}
-.card h3{font-size:15.5px;margin:6px 0 4px}
-.card p{font-size:14px;color:#c7d0e0}
-.day{display:grid;gap:8px}
-.slot{display:grid;grid-template-columns:84px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
-.slot b{color:var(--accent)}
-.timeline{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.tl{flex:1 0 150px;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--text)}
-.tl:hover{border-color:var(--accent)}
-.tl .n{font-size:11.5px;color:var(--muted)}
-.tl .t{font-weight:650;font-size:14px}
-.tl .w{font-size:12px;color:var(--accent)}
-.tl .mini{height:4px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
-.tl .mini i{display:block;height:100%;width:0;background:var(--done)}
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:none}}
-.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px}
-.side .ph{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;padding:10px 8px 4px}
-.side a{display:flex;gap:8px;align-items:center;font-size:13px;color:#c7d0e0;text-decoration:none;padding:5px 8px;border-radius:8px}
-.side a:hover{background:var(--panel2)}
-.side a .c{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--muted);flex:none}
-.side a.dn .c{background:var(--done);border-color:var(--done)}
-.side a.dn{color:var(--muted)}
-.phase{margin-bottom:34px}
-.phead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.phead .big{width:52px;height:52px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:26px;flex:none}
-.phead h2{font-size:22px}
-.phead .meta{font-size:13px;color:var(--muted)}
-.pdesc{color:#c7d0e0;margin:-2px 0 14px;font-size:15px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
-.step.done{border-color:rgba(52,211,153,.4)}
-.shd{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
-.shd .num{font-size:12px;font-weight:700;color:var(--accent2);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;flex:none}
-.shd .tt{font-weight:650;font-size:15.5px}
-.shd .gl{font-size:13px;color:var(--muted)}
-.shd .chev{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:18px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 22s ease-in-out infinite}
+.aurora span:nth-child(1){width:520px;height:520px;background:#22d3ee;top:-160px;left:-120px}
+.aurora span:nth-child(2){width:480px;height:480px;background:#a78bfa;top:10%;right:-160px;animation-delay:-6s}
+.aurora span:nth-child(3){width:420px;height:420px;background:#f472b6;bottom:-160px;left:30%;animation-delay:-12s;opacity:.22}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.aurora span{animation:none}*{scroll-behavior:auto!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,10,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#070a14;flex:none}
+.brand{font-weight:800;font-size:15px;white-space:nowrap}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.tnav{display:flex;gap:4px;margin-left:18px}
+.tnav a{font-size:13px;text-decoration:none;color:var(--soft);padding:6px 10px;border-radius:9px}
+.tnav a:hover{background:var(--card2);color:var(--text)}
+.ring{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.ring svg{width:40px;height:40px;transform:rotate(-90deg)}
+.ring b{color:var(--text)}
+@media(max-width:860px){.tnav{display:none}}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{padding:64px 0 34px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--card2);border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(34px,6.2vw,68px);line-height:1.05;font-weight:800;letter-spacing:-1.5px;margin:18px auto 16px;max-width:980px}
+.gt{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--soft);max-width:760px;margin:0 auto}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{cursor:pointer;border:none;font:inherit;font-weight:700;font-size:15px;padding:13px 22px;border-radius:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--grad);color:#070a14;box-shadow:0 10px 30px -10px rgba(167,139,250,.7)}
+.btn.g{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px auto 0;max-width:900px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:30px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* sections */
+.sec{padding:56px 0 8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--c1)}
+.sec h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.6px;margin:6px 0 8px}
+.sec p.sub{color:var(--soft);max-width:760px;margin-bottom:24px}
+
+/* what is */
+.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}
+.wcard .ic{font-size:30px}
+.wcard h3{font-size:17px;margin:8px 0 6px}
+.wcard p{font-size:14.5px;color:var(--soft)}
+.venn{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.venn span{font-size:13px;padding:7px 12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--soft)}
+
+/* starting point */
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.scard{cursor:pointer;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .2s,transform .2s}
+.scard:hover{border-color:var(--c2);transform:translateY(-3px)}
+.scard .e{font-size:28px}
+.scard h3{font-size:16.5px;margin:6px 0 4px}
+.scard p{font-size:14px;color:var(--soft)}
+.scard .go{margin-top:12px;font-size:13px;font-weight:700;color:var(--c1)}
+
+/* journey map */
+.journey{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media(max-width:980px){.journey{grid-template-columns:1fr}}
+.jnode{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;position:relative;transition:transform .2s,border-color .2s}
+.jnode:hover{transform:translateY(-4px);border-color:var(--pc)}
+.jnode .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#070a14;background:var(--pc);font-size:15px}
+.jnode .ic{position:absolute;right:12px;top:12px;font-size:22px;opacity:.9}
+.jnode h3{font-size:15px;margin:10px 0 2px}
+.jnode .t{font-size:12px;color:var(--muted)}
+.jnode .w{font-size:12px;color:var(--pc);font-weight:700;margin-top:6px}
+.jbar{height:5px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}
+.jbar i{display:block;height:100%;width:0;background:var(--pc);transition:width .5s}
+
+/* controls */
+.ctrl{position:sticky;top:60px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.ctrl input{flex:1;min-width:220px;font:inherit;font-size:14.5px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:11px 15px;border-radius:13px;backdrop-filter:blur(8px)}
+.ctrl input:focus{outline:2px solid var(--c2);outline-offset:1px}
+.chipbtn{cursor:pointer;font:inherit;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--soft);padding:10px 14px;border-radius:13px}
+.chipbtn:hover,.chipbtn.on{color:var(--text);border-color:var(--c2)}
+@media(max-width:760px){
+  .ctrl{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:none}
+  .ctrl::-webkit-scrollbar{display:none}
+  .ctrl input{min-width:230px;flex:none}
+  .chipbtn{flex:none;white-space:nowrap}
+}
+
+/* phase */
+.phase{margin:30px 0 46px}
+.phead{border-radius:24px;padding:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 22%,transparent),rgba(19,26,48,.6) 60%);border:1px solid color-mix(in srgb,var(--pc) 35%,transparent);display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+@media(max-width:760px){.phead{grid-template-columns:1fr}}
+.phead .big{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;font-size:34px;background:rgba(7,10,20,.5);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
+.phead .lab{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--pc)}
+.phead h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px;margin:2px 0 6px}
+.phead p{color:var(--soft);font-size:15px;max-width:760px}
+.phead .out{margin-top:10px;font-size:14px;color:var(--text);background:rgba(7,10,20,.45);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.phead .out b{color:var(--pc)}
+.pmeta{display:grid;gap:8px;min-width:170px}
+.pmeta div{background:rgba(7,10,20,.45);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+.pmeta div b{display:block;color:var(--text);font-size:15px}
+
+/* step card */
+.steps{display:grid;gap:12px;margin-top:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(8px);position:relative;transition:border-color .2s}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
+.step.open{border-color:color-mix(in srgb,var(--pc) 45%,transparent)}
+.step.done{opacity:.92}
+.sh{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 22px;cursor:pointer;user-select:none}
+.sn{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,transparent);border:1px solid color-mix(in srgb,var(--pc) 30%,transparent);border-radius:10px;padding:5px 9px;flex:none}
+.step.done .sn{background:var(--ok);color:#070a14;border-color:var(--ok)}
+.st{flex:1;min-width:0}
+.st h3{font-size:16.5px;font-weight:700}
+.st p{font-size:13.5px;color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.badge.lv-Beginner{color:#34d399}.badge.lv-Intermediate{color:#fbbf24}.badge.lv-Advanced{color:#fb7185}
+@media(max-width:640px){.badges{display:none}}
+.chev{color:var(--muted);font-size:20px;transition:transform .25s}
 .step.open .chev{transform:rotate(90deg)}
-.step.done .num{background:var(--done);color:#0b0f17;border-color:var(--done)}
-.sbody{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
-.step.open .sbody{display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
-.box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.box h4{font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.box ul{padding-left:18px;font-size:14px}
-.box li{margin:3px 0}
-.box p{font-size:14px}
-.box.do h4{color:var(--warn)}
-.box.ck h4{color:var(--done)}
-.box.tip{border-left:3px solid var(--accent2)}
-.box.tip h4{color:var(--accent2)}
-.full{grid-column:1/-1}
-.mark{margin-top:14px;cursor:pointer;border:none;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0f17}
-.step.done .mark{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
-.ctrl button{cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:10px;font-size:13px}
-.ctrl button:hover{color:var(--text);border-color:var(--accent)}
-.ctrl input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;font-size:14px}
+.sb{display:none;padding:0 18px 20px 22px}
+.step.open .sb{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.why{font-size:15px;color:var(--soft);border-left:3px solid var(--pc);padding:10px 14px;background:var(--card2);border-radius:0 12px 12px 0;margin-bottom:14px}
+.why b{color:var(--text)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--soft)}
+.tab.on{background:var(--pc);color:#070a14;border-color:transparent}
+.pane{display:none}.pane.on{display:block;animation:fade .25s ease}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.box{background:rgba(7,10,20,.45);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h4{font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--pc);margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.box.full{grid-column:1/-1}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.concept{background:rgba(7,10,20,.45);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.concept b{display:block;font-size:14.5px;margin-bottom:2px}
+.concept span{font-size:13.5px;color:var(--soft)}
+ol.path{list-style:none;counter-reset:p;display:grid;gap:8px}
+ol.path li{counter-increment:p;display:flex;gap:10px;font-size:14px;color:var(--soft)}
+ol.path li::before{content:counter(p);flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--pc) 20%,transparent);color:var(--pc)}
+ul.dots{list-style:none;display:grid;gap:7px}
+ul.dots li{font-size:14px;color:var(--soft);display:flex;gap:9px}
+ul.dots li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;margin-top:8px;background:var(--pc)}
+ul.bad li::before{background:#fb7185}
+ul.q li::before{content:"?";width:20px;height:20px;margin-top:1px;border-radius:7px;background:rgba(251,191,36,.15);color:#fbbf24;display:grid;place-items:center;font-size:12px;font-weight:800}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.scen{grid-template-columns:1fr}}
+.scen .box.pb{border-color:rgba(251,113,133,.35)}
+.scen .box.pb h4{color:#fb7185}
+.scen .box.sol{border-color:rgba(52,211,153,.35)}
+.scen .box.sol h4{color:#34d399}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{font-family:"JetBrains Mono",monospace;font-size:12px;padding:5px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--soft)}
+.proj b{font-size:15.5px;display:block;margin-bottom:8px}
+.crit{display:grid;gap:6px}
+.crit label{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--soft);cursor:pointer}
+.crit input{accent-color:var(--pc);margin-top:4px;width:16px;height:16px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.mark{cursor:pointer;font:inherit;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;border:none;background:var(--pc);color:#070a14}
+.step.done .mark{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.share{cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:10px 14px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--soft)}
+.share:hover{color:var(--text)}
+
+/* playbook */
+.play{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.pcard .e{font-size:26px}
+.pcard h3{font-size:15.5px;margin:6px 0 6px}
+.pcard p{font-size:14px;color:var(--soft)}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--c2);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:8px;color:var(--soft);font-size:14.5px}
+
+/* finish */
+.finish{margin:50px 0 10px;text-align:center;border-radius:26px;padding:40px 24px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(167,139,250,.16),rgba(244,114,182,.16));border:1px solid var(--line)}
+.finish h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.finish p{color:var(--soft);max-width:640px;margin:8px auto 0}
+.so{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.so a{text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.so a:hover{border-color:var(--c2)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
 .hide{display:none!important}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;text-align:center;font-size:13px;color:var(--muted)}
-footer .so{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-footer .so a{text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:99px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--text);color:#070a14;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.celebrate{display:none;margin:16px auto 0;max-width:640px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;border-radius:14px;padding:12px 16px;font-weight:600}
+.celebrate.show{display:block}
 </style>
 </head>
 <body>
-<div class="top"><div class="in">
-  <div class="logo">A</div><div class="nm">FDE Roadmap</div>
-  <a class="back" href="../">← All roadmaps</a>
-  <div class="prog"><span id="pt">0 / 0 steps</span><div class="bar"><i id="pb"></i></div></div>
-</div></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
-<div class="wrap">
+<header class="top"><div class="in">
+  <div class="logo">A</div>
+  <div class="brand">FDE Field Guide<small>by AidinSpace</small></div>
+  <nav class="tnav">
+    <a href="#what">What is an FDE</a><a href="#journey">Roadmap</a><a href="#playbook">Field playbook</a><a href="#faq">FAQ</a><a href="../">All roadmaps</a>
+  </nav>
+  <div class="ring" title="Your progress">
+    <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="15.5" fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" style="transition:stroke-dashoffset .5s"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs></svg>
+    <div><b id="pct">0%</b><br><span id="cnt">0 / 35 steps</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
   <section class="hero">
-    <div class="eyebrow">AidinSpace · Career Roadmap</div>
-    <h1>Become a <span>Forward Deployed Engineer</span>, step by step</h1>
-    <p>This is the full path from your first line of Python to your first 90 days as an FDE. Every step tells you what to learn and gives you an exercise, a checkpoint that tells you when you're ready, and a project for your portfolio.</p>
-    <div class="facts">
-      <div class="fact"><b>7</b><span>Phases</span></div>
-      <div class="fact"><b id="fSteps">35</b><span>Detailed steps</span></div>
-      <div class="fact"><b>~12 mo</b><span>Part-time, as a guide</span></div>
-      <div class="fact"><b>15+</b><span>Portfolio projects</span></div>
+    <span class="pill"><i></i> The complete field guide · Free · Updated 2027</span>
+    <h1>Become a <span class="gt">Forward Deployed Engineer</span></h1>
+    <p class="lead">7 phases and 35 deep steps. Each step gives you the concepts, a learning path, a hands-on exercise, the mistakes to avoid, a real field scenario with its solution, a portfolio project and interview questions.</p>
+    <div class="cta">
+      <a class="btn p" href="#journey">🚀 Start the roadmap</a>
+      <a class="btn g" href="#start">🧭 Find my starting point</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>Phases</span></div>
+      <div class="stat"><b id="sSteps">35</b><span>In-depth steps</span></div>
+      <div class="stat"><b id="sHours">0</b><span>Guided hours</span></div>
+      <div class="stat"><b>35</b><span>Field scenarios</span></div>
+    </div>
+    <div class="celebrate" id="cele">🎉 You've completed every step. You're ready to apply for Forward Deployed Engineer roles!</div>
+  </section>
+
+  <section class="sec" id="what">
+    <div class="kicker">The role</div>
+    <h2>What is a Forward Deployed Engineer?</h2>
+    <p class="sub">An engineer who sits with the customer, learns their world and ships real software into it, then brings what they learned back to make the product better for everyone.</p>
+    <div class="what">
+      <div class="wcard" style="--accent:#22d3ee"><div class="ic">🧑‍💻</div><h3>Builder</h3><p>You write production code: integrations, data pipelines, AI features and internal tools that run in the customer's environment.</p></div>
+      <div class="wcard" style="--accent:#a78bfa"><div class="ic">🧭</div><h3>Consultant</h3><p>You run discovery, turn vague requests into clear problems and scope plans that deliver value fast.</p></div>
+      <div class="wcard" style="--accent:#f472b6"><div class="ic">🛰️</div><h3>Field operator</h3><p>You deploy under real constraints: security reviews, change windows, legacy systems and restricted networks.</p></div>
+      <div class="wcard" style="--accent:#fbbf24"><div class="ic">🔁</div><h3>Feedback loop</h3><p>You bring field lessons back to the product team, so every customer engagement improves the core product.</p></div>
+    </div>
+    <div class="venn"><span>⚙️ Software engineer</span><span>➕</span><span>🤝 Consultant</span><span>➕</span><span>🤖 AI engineer</span><span>=</span><span style="color:#eef2fb;border-color:#a78bfa">🚀 Forward Deployed Engineer</span></div>
+  </section>
+
+  <section class="sec" id="start">
+    <div class="kicker">Personalise</div>
+    <h2>Where are you starting from?</h2>
+    <p class="sub">Pick the profile closest to you and jump straight to your first phase.</p>
+    <div class="start">
+      <button class="scard" data-go="0"><div class="e">🌱</div><h3>New to coding</h3><p>Start at the beginning. Foundations first, at a steady pace.</p><div class="go">Start at Phase 1 →</div></button>
+      <button class="scard" data-go="2"><div class="e">💻</div><h3>Working software engineer</h3><p>Skim phases 1–2 to check for gaps, then go deep on integration.</p><div class="go">Jump to Phase 3 →</div></button>
+      <button class="scard" data-go="3"><div class="e">🔌</div><h3>Data or backend engineer</h3><p>You already move data. Add AI engineering and the customer craft.</p><div class="go">Jump to Phase 4 →</div></button>
+      <button class="scard" data-go="4"><div class="e">🗣️</div><h3>Consultant or solutions engineer</h3><p>Strong with customers? Make sure phases 1–4 are solid, then polish your craft.</p><div class="go">Jump to Phase 5 →</div></button>
     </div>
   </section>
 
-  <h2 class="sect">What is a Forward Deployed Engineer?</h2>
-  <p class="sub">Half engineer, half consultant. You build software with the customer, inside their world.</p>
-  <div class="cards">
-    <div class="card"><div class="ic">🧑‍💻</div><h3>Engineer first</h3><p>You write real production code: integrations, data pipelines, AI features and internal tools.</p></div>
-    <div class="card"><div class="ic">🤝</div><h3>Customer-facing</h3><p>You sit with the client, learn how they work, and turn vague problems into concrete solutions.</p></div>
-    <div class="card"><div class="ic">🛰️</div><h3>Deployed in the field</h3><p>You ship inside the customer's environment, under their security rules, networks and deadlines.</p></div>
-    <div class="card"><div class="ic">🔁</div><h3>The feedback loop</h3><p>You bring what you learn in the field back to the product team, so the core product improves for everyone.</p></div>
+  <section class="sec" id="journey">
+    <div class="kicker">The journey</div>
+    <h2>Your roadmap at a glance</h2>
+    <p class="sub">About 12 months at 10–15 hours a week (a guide, not a rule). Tap any phase to jump to it. The bars fill as you complete steps.</p>
+    <div class="journey" id="jmap"></div>
+  </section>
+
+  <div class="ctrl" id="ctrl">
+    <input id="q" type="search" placeholder="🔍  Search 35 steps: RAG, OAuth, Docker, discovery…" aria-label="Search steps">
+    <button class="chipbtn" data-lv="all">All levels</button>
+    <button class="chipbtn" data-lv="Beginner">🟢 Beginner</button>
+    <button class="chipbtn" data-lv="Intermediate">🟡 Intermediate</button>
+    <button class="chipbtn" data-lv="Advanced">🔴 Advanced</button>
+    <button class="chipbtn" id="todo">Hide completed</button>
+    <button class="chipbtn" id="ex">Expand all</button>
   </div>
 
-  <h2 class="sect">A day in the life</h2>
-  <p class="sub">This is a typical day on a customer engagement. No two days look exactly alike.</p>
-  <div class="day">
-    <div class="slot"><b>09:00</b><span>Stand-up with the customer's team: what broke overnight, what ships today.</span></div>
-    <div class="slot"><b>10:00</b><span>Debug a failing data sync between their ERP and your platform.</span></div>
-    <div class="slot"><b>12:00</b><span>Discovery session with an operations manager about how they handle returns today.</span></div>
-    <div class="slot"><b>14:00</b><span>Build a RAG assistant prototype on their policy documents.</span></div>
-    <div class="slot"><b>16:30</b><span>Demo progress to the VP sponsor, then agree on next week's scope.</span></div>
-    <div class="slot"><b>17:30</b><span>Write the status update and log a product feature request back to HQ.</span></div>
-  </div>
+  <div id="phases"></div>
 
-  <h2 class="sect">The roadmap at a glance</h2>
-  <p class="sub">Tap a phase to jump to it. The week ranges assume about 10 to 15 hours a week, so treat them as a guide.</p>
-  <div class="timeline" id="timeline"></div>
+  <section class="sec" id="playbook">
+    <div class="kicker">Field playbook</div>
+    <h2>When things go wrong in the field</h2>
+    <p class="sub">The situations every FDE faces, and how to handle each one calmly.</p>
+    <div class="play" id="play"></div>
+  </section>
 
-  <div class="layout">
-    <nav class="side" id="side"></nav>
-    <main>
-      <div class="ctrl">
-        <input id="q" type="search" placeholder="Search steps, tools, skills…" aria-label="Search steps">
-        <button id="ex">Expand all</button><button id="co">Collapse all</button><button id="rs">Reset progress</button>
-      </div>
-      <div id="phases"></div>
-    </main>
-  </div>
+  <section class="sec" id="faq">
+    <div class="kicker">Questions</div>
+    <h2>Frequently asked questions</h2>
+    <div class="faq" id="faqs"></div>
+  </section>
 
-  <footer>
+  <section class="finish">
+    <h2>Learn this with me, one step at a time 🚀</h2>
+    <p>I break down every phase of this roadmap into simple, visual explainers with real-world examples. Follow along and tag me when you complete a phase.</p>
     <div class="so">
-      <a href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/aidinspace/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://youtube.com/@aidinspace" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://github.com/AidinSpace" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://youtube.com/@aidinspace" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a href="https://www.facebook.com/aidinspace/" target="_blank" rel="noopener">👥 Facebook</a>
+      <a href="https://github.com/AidinSpace" target="_blank" rel="noopener">💻 GitHub</a>
     </div>
-    Made by AidinSpace · AI · Innovation · Distinct · Ideal · Narrative · Your progress is saved in this browser
-  </footer>
-</div>
+  </section>
+  <footer>Made with care by AidinSpace · AI · Innovation · Distinct · Ideal · Narrative<br>Your progress is saved privately in this browser.</footer>
+</main>
+<div class="toast" id="toast"></div>
 
+<script src="data-1.js"></script>
+<script src="data-2.js"></script>
 <script>
-const S=(t,goal,learn,doIt,check,project,tip)=>({t,goal,learn,doIt,check,project,tip});
-const PHASES=[
-{icon:"🧱",title:"Foundations",weeks:"Weeks 1–8",desc:"You'll use the core toolkit every day as an FDE. Get comfortable here before moving on, because everything else builds on it.",steps:[
-S("Python fluency","Write clean scripts that move and reshape data.",["Variables, data types, control flow, functions","Lists, dicts, comprehensions","Classes and modules","Virtual environments and pip","Reading/writing files, JSON and CSV","Error handling with try/except","Type hints and readable code"],"Take a messy CSV (mixed date formats, blank rows, duplicates) and write a script that outputs a clean file plus a summary report.","You can write a 100-line script from scratch without copying, and someone else can read it easily.","CSV cleaner command-line tool with arguments and a README","FDEs write a lot of throwaway glue code. Make it readable anyway, because the customer's team inherits it."),
-S("SQL & databases","Answer business questions directly from data.",["SELECT, WHERE, ORDER BY","JOINs (inner, left), GROUP BY, HAVING","Subqueries and CTEs","Window functions (ROW_NUMBER, LAG)","Indexes and why queries get slow","PostgreSQL basics"],"Load a public sales dataset into PostgreSQL and answer 10 business questions, for example 'top customers by revenue per region'.","You can turn a plain-English question from a manager into a correct query in a few minutes.","Analytics query pack with a short findings write-up","On day one with a customer, the fastest way to earn trust is to answer a question nobody on their side could."),
-S("Git & GitHub workflow","Collaborate safely on shared code.",["init, add, commit, push, pull","Branches and pull requests","Resolving merge conflicts","Writing good commit messages","README and project structure","Code review etiquette"],"Create a repo, work on 3 feature branches, open PRs, create a merge conflict on purpose and resolve it.","Your projects have clear history and a README that a stranger can follow.","Your GitHub profile with pinned, documented repos","Customers often review your PRs. Small, well-described PRs get approved faster."),
-S("Linux & the command line","Work on servers without a graphical interface.",["Navigation, files, permissions","Pipes, grep, awk, sed basics","Processes, ps, top, kill","SSH and keys","Environment variables","Reading logs with tail -f","Cron jobs"],"Spin up a free Linux VM, SSH in, schedule a script with cron, and find a planted error in its logs.","You can diagnose why a scheduled job failed using only the terminal.","Bash script that backs up a folder and rotates old backups","Many customer machines are locked down. Knowing the built-in tools matters more than knowing fancy ones."),
-S("HTTP, REST & APIs","Talk to any system over the web.",["HTTP methods and status codes","Headers, query params, JSON bodies","Authentication with API keys and bearer tokens","Pagination and rate limits","curl and Postman","Reading API documentation"],"Pull data from a public API with pagination, handle rate-limit errors with retries, and save the results to a database.","You can integrate a new API you've never seen in an afternoon, just from its docs.","Reusable API client with retries and logging","Always ask the customer for a sandbox or test account before you touch their production API.")
-]},
-{icon:"⚙️",title:"Software Engineering",weeks:"Weeks 9–16",desc:"Move from scripts to reliable services that other people depend on.",steps:[
-S("Build a backend service","Ship an API that others can use.",["A web framework (FastAPI or Express)","Routing, request validation, responses","Structured error handling","Configuration through environment variables","Background tasks","API documentation (OpenAPI)"],"Build a REST API for a simple inventory system with create, read, update and delete operations, plus validation.","Your service runs, validates bad input and returns helpful errors.","Inventory REST API with auto-generated docs","Design the API around the customer's language. If they say 'orders', don't call them 'transactions'."),
-S("Data modeling & migrations","Design schemas that survive change.",["Tables, keys, relationships","Normalization and when to break it","ORMs (SQLAlchemy, Prisma)","Schema migrations","Soft deletes and audit columns"],"Model a clinic booking system (patients, doctors, appointments), then add a new field with a migration without losing data.","You can explain why your schema is shaped the way it is.","Schema and migration history for your API","Ask how the customer will report on the data before you design the schema."),
-S("Testing & CI","Change code without fear.",["Unit vs. integration tests","pytest or Jest","Fixtures and mocks","Test coverage, used sensibly","GitHub Actions pipelines","Linting and formatting"],"Add tests to your API, then set up GitHub Actions so every PR runs them automatically.","A broken change fails CI before anyone merges it.","Green CI badge on your project README","Before you touch a fragile customer integration, write a test that captures how it behaves today."),
-S("Docker & containers","Run the same thing everywhere.",["Images, containers, Dockerfiles","Layers and caching","docker compose for multi-service apps","Volumes and networking","Small, secure images"],"Containerize your API with a PostgreSQL database using docker compose, so it starts with one command.","Anyone can run your project with a single command.","Dockerized API plus database","Customer IT teams love 'one command to run'. It makes security review much easier."),
-S("Cloud fundamentals","Deploy to AWS, GCP or Azure.",["Compute (VMs, containers, serverless)","Storage (object storage, managed DBs)","Networking (VPCs, security groups)","IAM and least privilege","Secrets managers","Watching costs"],"Deploy your Dockerized API to one cloud provider's free tier with a managed database and a scoped IAM role.","Your app is live on a public URL, and you can explain every permission it has.","Cloud-deployed API with a short architecture diagram","You'll often deploy into the customer's cloud account. Ask for exactly the permissions you need and nothing more.")
-]},
-{icon:"🔌",title:"Data & Integration",weeks:"Weeks 17–22",desc:"This is the heart of FDE work: making the customer's systems talk to yours, reliably.",steps:[
-S("ETL pipelines & scheduling","Move data between systems on a schedule.",["Extract, transform, load","Batch vs. streaming","Idempotent jobs (safe to re-run)","Schedulers (cron, Airflow, Prefect)","Backfills","Logging row counts"],"Build a nightly pipeline that pulls from an API, transforms the data and loads it into your database, and that can safely run twice.","Re-running your pipeline never creates duplicates.","Scheduled ETL pipeline with a run log","Always log how many rows came in and how many went out. Most bugs show up as a change in those counts."),
-S("Authentication: OAuth & SSO","Plug into enterprise sign-in.",["OAuth 2.0 authorization code flow","OpenID Connect","SAML SSO concepts","Access vs. refresh tokens","Storing tokens safely","Role-based access control"],"Add 'Sign in with Google' (or GitHub) to your app, and protect admin routes with roles.","You can explain the OAuth flow on a whiteboard.","App with OAuth login and roles","Enterprise customers almost always require SSO. Raise it early, because their IT approval can take weeks."),
-S("Data quality & validation","Catch bad data before it causes damage.",["Schema validation (Pydantic, JSON Schema)","Deduplication strategies","Handling nulls and outliers","Data contracts","Alerts on anomalies"],"Add a validation layer to your pipeline that quarantines bad rows and sends an alert.","Bad input gets flagged instead of silently breaking reports.","Validation layer with a 'quarantine' table","When numbers look wrong, check the data before you check your code."),
-S("Legacy & enterprise systems","Integrate with what customers already run.",["Flat files, SFTP drops","SOAP and XML APIs","Database replicas and read-only access","ERP and CRM basics (SAP, Salesforce concepts)","Adapters and wrapper services"],"Simulate a legacy system that drops a CSV on an SFTP server daily, and build an adapter that ingests it.","You can integrate with a system that has no modern API.","Legacy adapter with a mock SFTP feed","Never ask a customer to change their legacy system. Build around it."),
-S("Webhooks & events","React to changes in real time.",["Webhooks vs. polling","Verifying webhook signatures","Queues (SQS, RabbitMQ, Redis)","Retries and dead-letter queues","Event-driven design"],"Receive webhooks from a payment or Git service, verify signatures and process them through a queue.","Your system handles duplicate and out-of-order events correctly.","Webhook receiver with a queue","Assume every webhook will arrive twice, late or not at all, and design for all three.")
-]},
-{icon:"🤖",title:"AI Engineering",weeks:"Weeks 23–32",desc:"Most FDE roles now involve deploying AI for customers. This phase is where you stand out.",steps:[
-S("LLM fundamentals & APIs","Call language models from code.",["Tokens, context windows, temperature","Chat message structure (system, user, assistant)","Streaming responses","Structured output (JSON)","Cost and latency trade-offs","Choosing a model size"],"Build a script that summarizes 100 support tickets and tags each one by category, and measure the cost and time.","You can estimate what an AI feature will cost per month before you build it.","Ticket summarizer and tagger","Customers always ask 'what will this cost?' Have the numbers ready."),
-S("Prompt engineering for production","Get reliable, repeatable output.",["Clear task, context and format","Few-shot examples","System prompts and roles","Breaking big tasks into steps","Versioning prompts","Testing prompts against cases"],"Write a prompt that extracts fields from invoices into JSON. Test it on 20 varied invoices and iterate until 18 or more are correct.","Your prompts are versioned and tested, not tweaked by feel.","Prompt library with test cases","Use the customer's real examples. Made-up test data hides real problems."),
-S("Retrieval-augmented generation (RAG)","Ground AI answers in the customer's documents.",["Embeddings and similarity","Chunking strategies","Vector databases","Hybrid search (keyword plus vector)","Re-ranking","Citations and sources"],"Build a Q&A assistant over a set of public policy PDFs that cites the page each answer comes from.","Your assistant says 'I don't know' instead of making things up.","Document Q&A app with citations","Bad retrieval causes most RAG failures. Fix the search before you touch the prompt."),
-S("Agents, tool use & MCP","Let AI take actions safely.",["Function and tool calling","Agent loops","Model Context Protocol (MCP) servers","Human-in-the-loop approvals","Limiting what tools can do"],"Build an agent with 3 tools (search a database, draft an email, create a task) that asks for approval before any action.","Your agent never takes an irreversible action without approval.","Approval-gated agent with an MCP server","Start with the narrowest tools that do the job. Broad tools make for scary demos."),
-S("Evals","Prove the AI works, with numbers.",["Golden datasets","Automatic grading (exact match, LLM-as-judge)","Tracking regressions","Latency and cost metrics","Human review loops"],"Create a 50-question eval set for your RAG app, score it automatically, then improve the score and show the before and after.","You can say 'accuracy went from X% to Y%' and back it up.","Eval harness plus results dashboard","Executives trust numbers. A simple eval report often wins the renewal."),
-S("AI safety & guardrails","Deploy AI that security teams approve.",["Prompt injection and defenses","PII detection and redaction","Output filtering","Access control on retrieved data","Logging and audit trails"],"Attack your own RAG app with prompt-injection attempts, then add defenses and document what you blocked.","You can walk a security reviewer through your threat model.","Guardrails layer plus a threat-model document","Show the customer you've attacked your own system before they have to ask.")
-]},
-{icon:"🤝",title:"Customer Skills",weeks:"Weeks 33–36, then ongoing",desc:"Technical skill gets you in the room. These skills make you trusted there. Practise them alongside every other phase.",steps:[
-S("Discovery","Find the real problem behind the request.",["Open-ended questions","The '5 whys'","Mapping current workflows","Finding the decision-maker and the end user","Defining success metrics together"],"Interview a friend about a frustrating process at their job for 30 minutes, then write a one-page problem statement.","You can restate the customer's problem better than they first described it.","Discovery doc template plus one filled-in example","Customers ask for solutions, but your job is to understand the problem. 'We need a dashboard' often means 'we need an alert'."),
-S("Scoping & estimation","Turn wish lists into deliverable plans.",["MVP thinking","Milestones and acceptance criteria","Estimating with ranges","Managing scope creep","Saying no with an alternative"],"Take a 20-item wish list and cut it into a 3-week first release with clear acceptance criteria.","Your plans have a definition of done that both sides agree on.","One-page scope document","Write down what is out of scope, too. It prevents the most painful conversations later."),
-S("Demos & storytelling","Show value fast and make it memorable.",["Story arc: problem, solution, impact","Demoing with the customer's data","Keeping demos short","Having a backup plan when live demos fail","Recording async demos"],"Record a 5-minute demo of your RAG app that starts with the user's pain point, not the tech.","A non-technical person understands why your demo matters.","Recorded demo video (great for Instagram or YouTube too)","Demo on the customer's own data whenever you can. Seeing their own numbers lands far harder."),
-S("Written communication","Keep everyone aligned without meetings.",["Weekly status updates","Writing for executives (bottom line up front)","Technical docs for non-engineers","Decision records","Escalation emails"],"Write a weekly update for an imaginary project: progress, risks, decisions needed, next steps, in under 200 words.","Your updates get read and acted on.","Status-update and decision-record templates","Put the decision you need in the first line. Busy executives may not read past it."),
-S("Stakeholder management","Handle pressure, conflict and escalations calmly.",["Mapping stakeholders (influence vs. interest)","Managing expectations","Delivering bad news early","De-escalation","Building champions inside the customer"],"Role-play with a friend: production is down and the customer is angry. Practise your first five minutes.","You can stay calm and structured when things go wrong.","Personal 'incident response' communication checklist","Tell them about bad news early. Customers forgive delays far more easily than surprises.")
-]},
-{icon:"🛰️",title:"Field Deployment",weeks:"Weeks 37–42",desc:"Deliver in the customer's environment and leave it in good hands.",steps:[
-S("Deploying into customer environments","Ship under someone else's rules.",["Restricted and air-gapped networks","Change-management windows","Infrastructure as code (Terraform)","Blue-green and rollback strategies","Working with the customer's IT and security teams"],"Write Terraform for your app, deploy it, then practise a rollback in under 10 minutes.","You have a tested rollback plan before every deployment.","Terraform deployment plus runbook","Always have a rollback ready. A maintenance window is no time to improvise."),
-S("Security & compliance","Pass enterprise security reviews.",["Secrets management","Encryption in transit and at rest","PII and data residency","SOC 2, GDPR, HIPAA concepts","Security questionnaires"],"Complete a mock security questionnaire for your app and fix every gap you find.","You can answer a security reviewer's questions confidently.","Security overview document for your app","Read the customer's security policy before you write any code. It saves weeks of rework."),
-S("Observability & on-call","Know it's broken before the customer does.",["Logs, metrics and traces","Dashboards (Grafana, cloud consoles)","Alerts that matter (and not too many)","Health checks","Incident post-mortems"],"Add structured logging, a health check, a dashboard and one alert to your app. Break it on purpose and confirm the alert fires.","You hear about problems before the customer reports them.","Monitoring dashboard plus a sample post-mortem","Alert on symptoms users feel, like failed syncs or slow answers, not on every CPU spike."),
-S("Handover & enablement","Make your work outlive your engagement.",["Runbooks","Architecture docs","Training sessions","Knowledge-transfer checklists","Feeding learnings back to your product team"],"Write a handover pack for one of your projects, then ask a friend to run it using only your docs.","Someone else can operate your system without calling you.","Complete handover pack","Write the handover pack as you build, not in the last week.")
-]},
-{icon:"🎯",title:"Land the Role",weeks:"Weeks 43–48",desc:"Prove you can do the job before anyone hires you, then make a strong start.",steps:[
-S("Capstone project","Run one end-to-end 'customer engagement'.",["Pick a real organization's public problem (a nonprofit, a school, a local business)","Discovery, then scope","Integration plus an AI feature","Evals and monitoring","Handover pack"],"Ship a complete project: integrate a data source, add a RAG or agent feature, measure it with evals and document everything.","The project tells the full FDE story from start to finish.","Capstone repo, demo video and case study","A small real customer, even a volunteer one, is worth more than a big imaginary one."),
-S("Portfolio & case studies","Show results, not just code.",["Problem, approach, result format","Metrics and trade-offs","Screenshots and short videos","Pinned GitHub repos","Turning each project into content"],"Write a one-page case study for your top 3 projects and post a short video for each.","A recruiter understands your impact in 60 seconds.","Portfolio page plus 3 case studies","Every project can become an Instagram Reel and a YouTube Short, so your portfolio and your content grow together."),
-S("Resume & LinkedIn","Get past the first filter.",["Impact-first bullet points","FDE keywords (customer-facing, integration, deployment, AI)","Linking demos and repos","A LinkedIn headline and about section","Referrals and networking"],"Rewrite every resume bullet in the format 'Did X, which resulted in Y, measured by Z'.","Every bullet shows impact, not just tasks.","FDE-targeted resume plus LinkedIn profile","Highlight times you worked directly with users or clients, even inside your own company."),
-S("FDE interview prep","Pass coding and customer rounds.",["Practical coding (data manipulation, APIs)","Problem decomposition","Customer scenario role-plays","System design for integrations","Behavioral stories (STAR format)"],"Do 5 mock interviews: 2 coding, 2 customer scenarios, 1 system design. Ask for feedback each time.","You can talk through ambiguity calmly and ask good questions.","Personal bank of 8 STAR stories","In scenario rounds, ask clarifying questions before you solve. Interviewers are often testing exactly that."),
-S("Your first 90 days","Start strong in the role.",["Learning the product deeply","Shadowing senior FDEs","Your first small customer win","Building relationships inside the company","Keeping a learning log"],"Make a 30-60-90 day plan: learn (30), contribute (60), own (90).","You have a written plan and share it with your manager in week one.","30-60-90 day plan","Your first win should be small and fast. Trust comes before big projects.")
-]}
-];
+(function(){
+const P = window.PHASES, KEY = "aidin-fde-v2", CKEY = "aidin-fde-v2-crit", mem = {};
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e){ return mem[k] || {}; } };
+const save = (k,v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const TOTAL = P.reduce((a,p) => a + p.steps.length, 0);
+const HOURS = P.reduce((a,p) => a + p.steps.reduce((b,s) => b + s.hrs, 0), 0);
+$("sSteps").textContent = TOTAL; $("sHours").textContent = HOURS + "+";
+let level = "all", hideDone = false;
 
-const KEY="aidin-fde-steps";
-const mem={};
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem[KEY]||{}}};
-const save=v=>{mem[KEY]=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $=id=>document.getElementById(id);
-const total=PHASES.reduce((a,p)=>a+p.steps.length,0);
-$("fSteps").textContent=total;
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800); }
 
-function build(){
-  const d=load();
-  $("timeline").innerHTML=PHASES.map((p,i)=>{
-    const n=p.steps.filter((_,j)=>d[i+"-"+j]).length;
-    return `<a class="tl" href="#phase-${i}"><div class="n">Phase ${i+1} · ${p.icon}</div><div class="t">${esc(p.title)}</div><div class="w">${esc(p.weeks)}</div><div class="mini"><i style="width:${Math.round(n/p.steps.length*100)}%"></i></div></a>`}).join("");
-  $("side").innerHTML=PHASES.map((p,i)=>`<div class="ph">${i+1}. ${esc(p.title)}</div>`+p.steps.map((s,j)=>`<a href="#step-${i}-${j}" data-k="${i}-${j}" class="${d[i+"-"+j]?"dn":""}"><span class="c"></span>${esc(s.t)}</a>`).join("")).join("");
-  $("phases").innerHTML=PHASES.map((p,i)=>`<section class="phase" id="phase-${i}" data-i="${i}">
-    <div class="phead"><div class="big">${p.icon}</div><div><div class="meta">Phase ${i+1} of ${PHASES.length} · ${esc(p.weeks)} · ${p.steps.length} steps</div><h2>${esc(p.title)}</h2></div></div>
-    <p class="pdesc">${esc(p.desc)}</p>
-    ${p.steps.map((s,j)=>{const k=i+"-"+j;return `<article class="step ${d[k]?"done":""}" id="step-${k}" data-k="${k}">
-      <div class="shd"><span class="num">${d[k]?"✓":(i+1)+"."+(j+1)}</span><div><div class="tt">${esc(s.t)}</div><div class="gl">${esc(s.goal)}</div></div><span class="chev">›</span></div>
-      <div class="sbody"><div class="grid2">
-        <div class="box"><h4>📘 What to learn</h4><ul>${s.learn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-        <div class="box do"><h4>🛠️ Hands-on exercise</h4><p>${esc(s.doIt)}</p></div>
-        <div class="box ck"><h4>✅ You're ready when…</h4><p>${esc(s.check)}</p></div>
-        <div class="box"><h4>📦 Portfolio project</h4><p>${esc(s.project)}</p></div>
-        <div class="box tip full"><h4>💡 Field tip</h4><p>${esc(s.tip)}</p></div>
-      </div><button class="mark" data-k="${k}">${d[k]?"Mark as not done":"✓ Mark step as done"}</button></div>
-    </article>`}).join("")}
-  </section>`).join("");
-  document.querySelectorAll(".shd").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
-  document.querySelectorAll(".mark").forEach(b=>b.onclick=()=>{const v=load();v[b.dataset.k]=!v[b.dataset.k];save(v);const open=[...document.querySelectorAll(".step.open")].map(e=>e.dataset.k);build();open.forEach(k=>document.querySelector(`.step[data-k="${k}"]`)?.classList.add("open"));filter()});
-  document.querySelectorAll(".side a").forEach(a=>a.addEventListener("click",()=>document.querySelector(`.step[data-k="${a.dataset.k}"]`)?.classList.add("open")));
-  const n=Object.values(d).filter(Boolean).length;
-  $("pt").textContent=`${n} / ${total} steps`;
-  $("pb").style.width=Math.round(n/total*100)+"%";
+function stepHTML(p, i, s, j, done, crit){
+  const k = i + "-" + j, n = (i+1) + "." + (j+1);
+  return `<article class="step ${done[k] ? "done" : ""}" id="step-${k}" data-k="${k}" data-lv="${s.lvl}">
+    <div class="sh"><span class="sn">${done[k] ? "✓ " : ""}${n}</span>
+      <div class="st"><h3>${esc(s.t)}</h3><p>${esc(s.goal)}</p></div>
+      <div class="badges"><span class="badge lv-${s.lvl}">${s.lvl}</span><span class="badge">⏱ ~${s.hrs} hrs</span></div>
+      <span class="chev">›</span></div>
+    <div class="sb">
+      <div class="why"><b>Why it matters:</b> ${esc(s.why)}</div>
+      <div class="tabs">
+        <button class="tab on" data-t="learn">📘 Learn</button>
+        <button class="tab" data-t="practice">🛠️ Practice</button>
+        <button class="tab" data-t="field">🛰️ In the field</button>
+        <button class="tab" data-t="career">🎯 Project & interview</button>
+      </div>
+      <div class="pane on" data-p="learn">
+        <div class="concepts">${s.concepts.map(c => `<div class="concept"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join("")}</div>
+        <div class="g2" style="margin-top:12px">
+          <div class="box"><h4>🗺️ Learning path</h4><ol class="path">${s.path.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+          <div class="box"><h4>🧰 Tools</h4><div class="tools">${s.tools.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>
+        </div>
+      </div>
+      <div class="pane" data-p="practice">
+        <div class="g2">
+          <div class="box"><h4>🛠️ Hands-on exercise</h4><ol class="path">${s.exercise.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+          <div class="box"><h4>⚠️ Common mistakes</h4><ul class="dots bad">${s.mistakes.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="box full"><h4>✅ You're ready when you can say yes to…</h4><ul class="dots">${s.check.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+      <div class="pane" data-p="field">
+        <div class="scen">
+          <div class="box pb"><h4>🚨 The situation</h4><p style="font-size:14.5px;color:var(--soft)">${esc(s.scenario[0])}</p></div>
+          <div class="box sol"><h4>💡 How a strong FDE solves it</h4><p style="font-size:14.5px;color:var(--soft)">${esc(s.scenario[1])}</p></div>
+        </div>
+      </div>
+      <div class="pane" data-p="career">
+        <div class="g2">
+          <div class="box proj"><h4>📦 Portfolio project</h4><b>${esc(s.project[0])}</b>
+            <div class="crit">${s.project[1].map((c,ci) => `<label><input type="checkbox" data-c="${k}-${ci}" ${crit[k+"-"+ci] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div></div>
+          <div class="box"><h4>🎤 Interview questions to practise</h4><ul class="dots q">${s.iq.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+      <div class="foot"><button class="mark" data-k="${k}">${done[k] ? "↺ Mark as not done" : "✓ Mark step complete"}</button><button class="share" data-k="${k}">🔗 Copy link to this step</button></div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const done = load(KEY), crit = load(CKEY);
+  $("jmap").innerHTML = P.map((p,i) => {
+    const n = p.steps.filter((_,j) => done[i+"-"+j]).length;
+    return `<a class="jnode" href="#phase-${i}" style="--pc:${p.color}"><span class="ic">${p.icon}</span><div class="num">${i+1}</div><h3>${esc(p.title)}</h3><div class="t">${esc(p.tag)}</div><div class="w">${esc(p.weeks)}</div><div class="jbar"><i style="width:${Math.round(n/p.steps.length*100)}%"></i></div></a>`;
+  }).join("");
+  $("phases").innerHTML = P.map((p,i) => {
+    const n = p.steps.filter((_,j) => done[i+"-"+j]).length;
+    return `<section class="phase" id="phase-${i}" data-i="${i}" style="--pc:${p.color}">
+      <div class="phead"><div class="big">${p.icon}</div>
+        <div><div class="lab">Phase ${i+1} of ${P.length} · ${esc(p.tag)}</div><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p><div class="out"><b>By the end:</b> ${esc(p.outcome)}</div></div>
+        <div class="pmeta"><div>Timeline<b>${esc(p.weeks)}</b></div><div>Effort<b>${esc(p.hours)}</b></div><div>Progress<b>${n} / ${p.steps.length} steps</b></div></div>
+      </div>
+      <div class="steps">${p.steps.map((s,j) => stepHTML(p,i,s,j,done,crit)).join("")}</div>
+    </section>`;
+  }).join("");
+  bind(); progress(done); filter();
+}
+
+function progress(done){
+  const n = Object.values(done).filter(Boolean).length, pct = Math.round(n/TOTAL*100);
+  $("pct").textContent = pct + "%"; $("cnt").textContent = `${n} / ${TOTAL} steps`;
+  $("ringc").style.strokeDashoffset = 97.4 * (1 - n/TOTAL);
+  $("cele").classList.toggle("show", n === TOTAL);
+}
+
+function bind(){
+  document.querySelectorAll(".sh").forEach(h => h.onclick = () => h.parentElement.classList.toggle("open"));
+  document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+    const sb = t.closest(".sb");
+    sb.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+    sb.querySelectorAll(".pane").forEach(x => x.classList.toggle("on", x.dataset.p === t.dataset.t));
+  });
+  document.querySelectorAll(".mark").forEach(b => b.onclick = () => {
+    const d = load(KEY), k = b.dataset.k; d[k] = !d[k]; save(KEY, d);
+    const open = [...document.querySelectorAll(".step.open")].map(e => e.dataset.k), y = window.scrollY;
+    render(); open.forEach(o => document.querySelector(`.step[data-k="${o}"]`)?.classList.add("open")); window.scrollTo(0, y);
+    toast(d[k] ? "🎉 Step complete. Keep going!" : "Step marked as not done");
+  });
+  document.querySelectorAll(".crit input").forEach(c => c.onchange = () => { const d = load(CKEY); d[c.dataset.c] = c.checked; save(CKEY, d); });
+  document.querySelectorAll(".share").forEach(b => b.onclick = () => {
+    const url = location.href.split("#")[0] + "#step-" + b.dataset.k;
+    try { navigator.clipboard.writeText(url).then(() => toast("🔗 Link copied"), () => toast(url)); } catch(e){ toast(url); }
+  });
 }
 
 function filter(){
-  const q=$("q").value.trim().toLowerCase();
-  document.querySelectorAll(".phase").forEach(sec=>{
-    const p=PHASES[+sec.dataset.i];let any=false;
-    sec.querySelectorAll(".step").forEach(st=>{
-      const s=p.steps[+st.dataset.k.split("-")[1]];
-      const hit=!q||[s.t,s.goal,s.doIt,s.check,s.project,s.tip,...s.learn].join(" ").toLowerCase().includes(q);
-      st.classList.toggle("hide",!hit);if(hit&&q)st.classList.add("open");any=any||hit;
+  const q = $("q").value.trim().toLowerCase(), done = load(KEY);
+  document.querySelectorAll(".phase").forEach(sec => {
+    const p = P[+sec.dataset.i]; let any = false;
+    sec.querySelectorAll(".step").forEach(st => {
+      const s = p.steps[+st.dataset.k.split("-")[1]];
+      const hay = [s.t, s.goal, s.why, ...s.concepts.flat(), ...s.path, ...s.exercise, ...s.mistakes, ...s.scenario, ...s.tools, s.project[0], ...s.iq].join(" ").toLowerCase();
+      const hit = (!q || hay.includes(q)) && (level === "all" || s.lvl === level) && !(hideDone && done[st.dataset.k]);
+      st.classList.toggle("hide", !hit); any = any || hit;
     });
-    sec.classList.toggle("hide",!any);
+    sec.classList.toggle("hide", !any);
   });
 }
-$("q").oninput=filter;
-$("ex").onclick=()=>document.querySelectorAll(".step").forEach(s=>s.classList.add("open"));
-$("co").onclick=()=>document.querySelectorAll(".step").forEach(s=>s.classList.remove("open"));
-$("rs").onclick=()=>{if(confirm("Reset all progress?")){save({});build();filter()}};
-build();
-const h=location.hash.match(/^#step-(\d+-\d+)$/);
-if(h){document.querySelector(`.step[data-k="${h[1]}"]`)?.classList.add("open")}
-else{document.querySelector(".step")?.classList.add("open")}
+
+$("q").oninput = filter;
+document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => {
+  level = b.dataset.lv; document.querySelectorAll("[data-lv]").forEach(x => x.classList.toggle("on", x === b)); filter();
+});
+document.querySelector('[data-lv="all"]').classList.add("on");
+$("todo").onclick = () => { hideDone = !hideDone; $("todo").classList.toggle("on", hideDone); $("todo").textContent = hideDone ? "Show completed" : "Hide completed"; filter(); };
+let expanded = false;
+$("ex").onclick = () => { expanded = !expanded; document.querySelectorAll(".step").forEach(s => s.classList.toggle("open", expanded)); $("ex").textContent = expanded ? "Collapse all" : "Expand all"; };
+document.querySelectorAll(".scard").forEach(c => c.onclick = () => {
+  const i = c.dataset.go; document.querySelector(`#phase-${i} .step`)?.classList.add("open");
+  document.getElementById("phase-" + i).scrollIntoView({behavior:"smooth"});
+});
+
+$("play").innerHTML = (window.PLAYBOOK || []).map(p => `<div class="pcard"><div class="e">${p[0]}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join("");
+$("faqs").innerHTML = (window.FAQ || []).map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+render();
+const h = location.hash.match(/^#step-(\d+-\d+)$/);
+if (h){ const el = document.querySelector(`.step[data-k="${h[1]}"]`); if (el){ el.classList.add("open"); setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 50); } }
+else document.querySelector(".step")?.classList.add("open");
+})();
 </script>
 </body>
 </html>

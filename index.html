@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AidinSpace Roadmaps — FDE & AI Zero to Expert</title>
+<meta name="description" content="Interactive roadmaps by AidinSpace: become a Forward Deployed Engineer, and go from AI zero to expert in 11 levels.">
+<style>
+:root{
+  --bg:#0b0f17; --panel:#111827; --panel2:#0f1522; --line:#1f2a3d; --text:#e6ebf5; --muted:#8a97ad;
+  --accent:#5eead4; --accent2:#818cf8; --warn:#fbbf24; --done:#34d399; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#0b0f17;font-size:18px}
+.brand h1{font-size:20px;letter-spacing:.3px}
+.brand p{font-size:12.5px;color:var(--muted)}
+.social{display:flex;gap:8px;flex-wrap:wrap}
+.social a{font-size:12.5px;text-decoration:none;color:var(--text);border:1px solid var(--line);padding:6px 11px;border-radius:999px;background:var(--panel)}
+.social a:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600}
+.tab.active{color:#0b0f17;background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:24px;font-weight:700;margin-top:2px}
+.bar{height:6px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;font-size:14px}
+.toolbar button{cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:12px;font-size:13px}
+.toolbar button:hover{color:var(--text);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.tree{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stage{border-left:2px solid var(--line);margin-left:14px;padding-left:18px;position:relative;padding-bottom:6px}
+.stage:last-child{border-left-color:transparent}
+.stage .dot{position:absolute;left:-11px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--panel2);border:2px solid var(--accent2);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--accent2)}
+.stage.complete .dot{background:var(--done);border-color:var(--done);color:#0b0f17}
+.shead{cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;user-select:none}
+.shead:hover,.shead.sel{background:var(--panel2)}
+.shead .ic{font-size:20px;width:26px;text-align:center}
+.shead .t{font-weight:650;font-size:15px}
+.shead .s{font-size:12px;color:var(--muted)}
+.shead .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+.stage.open .chev{transform:rotate(90deg)}
+.kids{display:none;padding:4px 0 8px 36px}
+.stage.open .kids{display:block}
+.node{cursor:pointer;display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;font-size:13.5px;color:#cfd7e6}
+.node:hover,.node.sel{background:var(--panel2);color:var(--text)}
+.node .ck{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--muted);flex:none;display:grid;place-items:center;font-size:11px}
+.node.done .ck{background:var(--done);border-color:var(--done);color:#0b0f17}
+.node.done .nm{color:var(--muted);text-decoration:line-through}
+.node.hide,.stage.hide{display:none}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:sticky;top:16px;min-height:300px}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:6px}
+.detail h2{font-size:21px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.detail .lead{color:#c7d0e0;font-size:14.5px;margin-bottom:14px}
+.sec{margin-top:14px}
+.sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin-bottom:6px}
+.sec ul{list-style:none;display:grid;gap:6px}
+.sec li{font-size:14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.example{border-left:3px solid var(--warn);background:rgba(251,191,36,.06);padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px}
+.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{cursor:pointer;border:none;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px}
+.btn.p{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0f17}
+.btn.g{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+footer{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+.empty{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>AidinSpace Roadmaps</h1>
+        <p>AI · Innovation · Distinct · Ideal · Narrative</p>
+      </div>
+    </div>
+    <nav class="social">
+      <a href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/aidinspace/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://youtube.com/@aidinspace" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/AidinSpace" target="_blank" rel="noopener">GitHub</a>
+      <a href="fde/" style="border-color:var(--accent);color:var(--accent)">📖 Full FDE guide</a>
+    </nav>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Stages</div><div class="v" id="sStages">0</div></div>
+    <div class="stat"><div class="k">Topics</div><div class="v" id="sTopics">0</div></div>
+    <div class="stat"><div class="k">Your progress</div><div class="v" id="sPct">0%</div><div class="bar"><i id="sBar"></i></div></div>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search topics, skills, tools…" aria-label="Search">
+    <button id="expand">Expand all</button>
+    <button id="collapse">Collapse all</button>
+    <button id="reset">Reset progress</button>
+  </div>
+
+  <div class="grid">
+    <div class="tree" id="tree"></div>
+    <aside class="detail" id="detail"></aside>
+  </div>
+
+  <footer>Built by <a href="https://github.com/AidinSpace">AidinSpace</a> · Click any stage or topic to see details · Progress is saved in your browser</footer>
+</div>
+
+<script>
+const T = (name, why, learn, example, build) => ({name, why, learn, example, build});
+
+const TRACKS = {
+  fde: {
+    label: "🚀 Forward Deployed Engineer",
+    intro: "A Forward Deployed Engineer (FDE) builds software directly with customers: they sit between engineering and the client, turn messy real-world problems into working solutions, and ship them in the field.",
+    stages: [
+      {icon:"🧱", title:"Foundations", sub:"Code, data and the command line", desc:"The core toolkit every FDE uses every day.",
+       topics:[
+        T("Python", "The default language for scripts, data work and AI integrations.", ["Data types, functions, classes","Virtual environments & packages","Reading/writing files, JSON, CSV"], "Write a script that cleans a customer's messy CSV export before import.", "CSV cleaner CLI tool"),
+        T("SQL", "Customer data almost always lives in a database.", ["SELECT, JOIN, GROUP BY","Indexes and query plans","Window functions"], "Answer 'which accounts churned last quarter?' straight from the customer's warehouse.", "Analytics queries on a public dataset"),
+        T("Git & GitHub", "Every change you ship needs history and review.", ["Branching & pull requests","Resolving merge conflicts","Readable commit messages"], "Hand a customer's team a clean PR they can review and own.", "Contribute a fix to an open-source repo"),
+        T("Linux & CLI", "Customer servers rarely have a GUI.", ["Shell navigation & pipes","SSH, permissions, processes","Logs with grep/tail"], "SSH into a client VM and find why a job stopped at 3 a.m.", "Bash automation script"),
+        T("APIs & HTTP", "Integration work is mostly talking to APIs.", ["REST, status codes, headers","JSON payloads, pagination","Postman / curl"], "Connect a CRM's API to pull leads into your pipeline.", "Small API client library")
+       ]},
+      {icon:"⚙️", title:"Software Engineering", sub:"Build things that last", desc:"Move from scripts to reliable services.",
+       topics:[
+        T("Backend services", "You'll stand up services customers depend on.", ["FastAPI / Express basics","Routing, validation, errors","Background jobs"], "Build an internal endpoint that exposes a customer's cleaned data.", "REST service with auth"),
+        T("Data modeling", "Good schemas make every later step easier.", ["Normalization vs. denormalization","Entity relationships","Migrations"], "Model a hospital's appointment data so reports stop breaking.", "Schema + migrations for a demo app"),
+        T("Testing", "Field code must not break in front of the client.", ["Unit & integration tests","Fixtures and mocks","CI pipelines"], "Add tests before changing a fragile customer integration.", "Test suite with GitHub Actions"),
+        T("Cloud basics", "Most deployments run on AWS, GCP or Azure.", ["Compute, storage, networking","IAM & least privilege","Cost awareness"], "Deploy into the customer's own cloud account with scoped permissions.", "Deploy a service to a free-tier cloud"),
+        T("Docker", "Ship the same environment everywhere.", ["Dockerfiles & images","docker compose","Image size & security"], "Package your tool so the client's IT team can run it in one command.", "Containerize your REST service")
+       ]},
+      {icon:"🔌", title:"Data & Integration", sub:"Connect messy real-world systems", desc:"The heart of FDE work: making the customer's systems talk to yours.",
+       topics:[
+        T("ETL pipelines", "Data must move reliably between systems.", ["Extract, transform, load","Scheduling (cron, Airflow)","Idempotent jobs"], "Nightly sync from a legacy ERP into a modern dashboard.", "Scheduled pipeline into a database"),
+        T("Auth: OAuth & SSO", "Enterprise customers require secure sign-in.", ["OAuth 2.0 flows","SAML/OIDC SSO","Token storage"], "Wire your app into the customer's corporate login.", "App with Google/GitHub OAuth login"),
+        T("Data quality", "Bad data quietly breaks good software.", ["Validation rules","Deduplication","Monitoring for drift"], "Catch that one region's dates arrive in a different format.", "Validation layer with alerts"),
+        T("Legacy systems", "Customers run old software you can't replace.", ["File drops, SFTP, mainframe exports","Webhooks vs. polling","Adapters and wrappers"], "Integrate with a system whose only interface is a daily CSV on SFTP.", "Adapter for a fake legacy feed")
+       ]},
+      {icon:"🤖", title:"AI Engineering", sub:"LLMs in production", desc:"Most FDE roles now involve deploying AI for customers.",
+       topics:[
+        T("LLM APIs", "The building block of AI products.", ["Messages, tokens, context windows","Streaming responses","Cost & latency trade-offs"], "Summarize thousands of support tickets for a client's ops team.", "Ticket summarizer"),
+        T("Prompt engineering", "Clear instructions decide output quality.", ["Roles, examples, structure","Output formats (JSON)","Iterating with test cases"], "Turn vague 'make it better' feedback into a precise system prompt.", "Prompt library with tests"),
+        T("RAG", "Ground answers in the customer's own documents.", ["Chunking & embeddings","Vector search","Citations"], "Policy assistant that answers HR questions with sources.", "Docs Q&A bot"),
+        T("Agents & tool use", "Let models take actions safely.", ["Function/tool calling","MCP servers","Guardrails & approvals"], "An agent that drafts CRM updates for a human to approve.", "Agent with 2–3 tools"),
+        T("Evals", "Prove the AI works before the customer finds out it doesn't.", ["Golden test sets","Automated grading","Regression tracking"], "Show the client accuracy went from 72% to 91% after your changes.", "Eval harness for your bot")
+       ]},
+      {icon:"🤝", title:"Customer Skills", sub:"The 'forward' in forward deployed", desc:"Technical skill gets you in the room; these skills make you trusted there.",
+       topics:[
+        T("Discovery", "Find the real problem behind the request.", ["Asking 'why' five times","Mapping workflows","Spotting the decision-maker"], "The client asks for a dashboard; discovery shows they need an alert.", "Write a discovery doc for a mock client"),
+        T("Scoping", "Avoid endless projects.", ["MVP definition","Milestones & acceptance criteria","Saying no politely"], "Cut a 6-month wish list into a 3-week first delivery.", "One-page scope document"),
+        T("Demos", "Show value fast.", ["Story-first demos","Using the customer's data","Handling live failures"], "Demo on their real data so they see their own numbers.", "Recorded 5-minute demo"),
+        T("Writing & communication", "Async updates keep everyone aligned.", ["Status updates","Technical docs for non-engineers","Escalation emails"], "A weekly update the VP actually reads.", "Project update template")
+       ]},
+      {icon:"🛰️", title:"Field Deployment", sub:"Ship, secure, hand over", desc:"Delivering in the customer's environment and leaving it in good hands.",
+       topics:[
+        T("On-site delivery", "Work inside constraints you don't control.", ["Air-gapped / restricted networks","Change-management windows","Working with client IT"], "Deploy during a 2-hour maintenance window with a rollback ready.", "Deployment runbook"),
+        T("Security & compliance", "Enterprises audit everything.", ["Secrets management","PII handling","SOC 2 / GDPR basics"], "Pass the customer's security review on the first try.", "Security checklist for your app"),
+        T("Monitoring", "Know it broke before they call you.", ["Logs, metrics, traces","Alerts that matter","Dashboards"], "Alert fires when the nightly sync drops below the usual row count.", "Monitoring dashboard"),
+        T("Handover", "Your work should outlive your engagement.", ["Docs & runbooks","Training sessions","Ownership transfer"], "Client's team runs the system alone a month after you leave.", "Handover pack")
+       ]},
+      {icon:"🎯", title:"Land the Role", sub:"Portfolio and interviews", desc:"Prove you can do the job before you get it.",
+       topics:[
+        T("Portfolio projects", "Show end-to-end customer-style work.", ["One integration project","One AI deployment project","Clear READMEs with screenshots"], "'Built a RAG assistant on public policy docs, with evals and a demo video.'", "2–3 pinned GitHub repos"),
+        T("Case studies", "Tell the story, not just the code.", ["Problem → approach → result","Numbers and trade-offs","Short video walkthroughs"], "A Reel explaining how you cut report time from 2 hours to 5 minutes.", "Case study post per project"),
+        T("Interviews", "FDE interviews test coding plus customer judgment.", ["Problem decomposition","Customer role-play scenarios","System design for integrations"], "'A client's data is wrong in production — walk me through your first hour.'", "Mock interview practice")
+       ]}
+    ]
+  },
+  ai: {
+    label: "🧠 AI Zero → Expert (L0–L10)",
+    intro: "Eleven levels from never having used AI to designing AI systems. Each level has one clear skill, a real-world example and something to build.",
+    stages: [
+      {icon:"🌱", title:"L0 · Curious", sub:"What AI actually is", desc:"Build the right mental model before touching tools.",
+       topics:[T("What is AI?", "Cut through hype with a simple model.", ["AI vs. ML vs. LLM","Models predict the next word","What AI can't do"], "Autocomplete on your phone is a tiny cousin of ChatGPT and Claude.", "Explain AI to a friend in 60 seconds")]},
+      {icon:"💬", title:"L1 · User", sub:"Chat with AI daily", desc:"Use assistants for everyday tasks.",
+       topics:[T("Everyday assistant", "Habit beats theory.", ["Ask, refine, follow up","Summaries and rewrites","Checking answers"], "Turn a long email thread into three action items.", "Use AI for one task every day for a week")]},
+      {icon:"✍️", title:"L2 · Prompter", sub:"Structured prompts", desc:"Get consistent, high-quality output.",
+       topics:[T("Prompt structure", "Good input, good output.", ["Role, task, context, format","Examples (few-shot)","Constraints and tone"], "A prompt that always returns a 5-slide outline in the same format.", "Personal prompt library")]},
+      {icon:"📁", title:"L3 · Power User", sub:"Files, projects, memory", desc:"Work with your own documents and saved context.",
+       topics:[T("Working with files", "AI gets useful when it sees your material.", ["Uploading PDFs and sheets","Projects and custom instructions","Comparing documents"], "Upload three job offers and get a side-by-side comparison.", "A project set up for one recurring task")]},
+      {icon:"🔁", title:"L4 · Automator", sub:"No-code workflows", desc:"Let AI run steps for you.",
+       topics:[T("No-code automation", "Save hours without writing code.", ["Triggers and actions","Zapier / Make / n8n","AI steps inside flows"], "New form response → AI summary → posted to Slack automatically.", "One automation that saves you an hour a week")]},
+      {icon:"💻", title:"L5 · Builder", sub:"APIs and scripts", desc:"Call models from your own code.",
+       topics:[T("LLM API basics", "Code unlocks scale.", ["API keys and SDKs","Messages and parameters","Handling errors and costs"], "A script that writes captions for 100 product photos.", "CLI tool that calls an LLM API")]},
+      {icon:"📚", title:"L6 · RAG", sub:"AI on your own data", desc:"Ground answers in real documents.",
+       topics:[T("Retrieval-augmented generation", "Stop hallucinations with sources.", ["Embeddings and chunking","Vector databases","Citing sources"], "A bot that answers questions about your college syllabus, with page numbers.", "Docs Q&A app")]},
+      {icon:"🛠️", title:"L7 · Agent Builder", sub:"Tools and actions", desc:"AI that does things, not just says things.",
+       topics:[T("Agents & tools", "Move from answers to actions.", ["Tool/function calling","MCP servers","Human approval steps"], "An agent that checks your calendar and drafts meeting replies.", "Agent with calendar + email tools")]},
+      {icon:"📏", title:"L8 · Evaluator", sub:"Measure quality", desc:"Know when your AI is good enough.",
+       topics:[T("Evals & reliability", "What gets measured gets better.", ["Test sets","Automatic grading","Tracking cost and latency"], "Prove your support bot answers 90% of FAQs correctly.", "Eval dashboard for your bot")]},
+      {icon:"🚢", title:"L9 · Shipper", sub:"Production AI apps", desc:"Real users, real stakes.",
+       topics:[T("Shipping to production", "Demos are easy; production is the job.", ["Auth, rate limits, logging","Prompt-injection defense","Monitoring and feedback"], "Launch a public AI tool with sign-in and usage limits.", "Deployed AI app with real users")]},
+      {icon:"🏛️", title:"L10 · Architect", sub:"Design and teach", desc:"Design AI systems and lift others up.",
+       topics:[T("AI systems design", "Experts choose the right tool, not the newest.", ["Choosing models and architectures","Cost, safety and scale trade-offs","Teaching and mentoring"], "Design an AI support system for a 500-person company and explain it to the CEO.", "Publish a course or video series")]}
+    ]
+  }
+};
+
+let current = "fde", selected = null;
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return memo[k] || {}; } },
+  set(k,v){ memo[k]=v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const memo = {};
+const key = () => "aidin-progress-" + current;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderTabs(){
+  $("tabs").innerHTML = Object.entries(TRACKS).map(([id,t]) =>
+    `<button class="tab ${id===current?"active":""}" data-id="${id}">${t.label}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { current=b.dataset.id; selected=null; render(); });
+}
+
+function render(){
+  renderTabs();
+  const track = TRACKS[current], done = store.get(key());
+  $("tree").innerHTML = track.stages.map((s,si) => {
+    const all = s.topics.every((_,ti) => done[si+"-"+ti]);
+    return `<div class="stage ${si===0?"open":""} ${all?"complete":""}" data-si="${si}">
+      <span class="dot">${all?"✓":si+1}</span>
+      <div class="shead" data-si="${si}"><span class="ic">${s.icon}</span>
+        <div><div class="t">${esc(s.title)}</div><div class="s">${esc(s.sub)} · ${s.topics.length} topic${s.topics.length>1?"s":""}</div></div>
+        <span class="chev">›</span></div>
+      <div class="kids">${s.topics.map((t,ti) =>
+        `<div class="node ${done[si+"-"+ti]?"done":""}" data-si="${si}" data-ti="${ti}"><span class="ck">${done[si+"-"+ti]?"✓":""}</span><span class="nm">${esc(t.name)}</span></div>`).join("")}</div>
+    </div>`;
+  }).join("");
+  $("tree").querySelectorAll(".shead").forEach(h => h.onclick = () => {
+    const st = h.parentElement; st.classList.toggle("open"); select(+h.dataset.si, null);
+  });
+  $("tree").querySelectorAll(".node").forEach(n => n.onclick = () => select(+n.dataset.si, +n.dataset.ti));
+  stats();
+  if(selected) select(selected[0], selected[1]); else intro();
+  filter();
+}
+
+function stats(){
+  const track = TRACKS[current], done = store.get(key());
+  const total = track.stages.reduce((a,s)=>a+s.topics.length,0);
+  const n = Object.values(done).filter(Boolean).length;
+  const pct = total ? Math.round(n/total*100) : 0;
+  $("sStages").textContent = track.stages.length;
+  $("sTopics").textContent = total;
+  $("sPct").textContent = pct + "%";
+  $("sBar").style.width = pct + "%";
+}
+
+function intro(){
+  const track = TRACKS[current];
+  $("detail").innerHTML = `<div class="crumb">Overview</div><h2>${track.label}</h2>
+    <p class="lead">${esc(track.intro)}</p>
+    <div class="sec"><h3>Stages</h3><div class="chips">${track.stages.map((s,i)=>`<span class="chip" data-si="${i}">${s.icon} ${esc(s.title)}</span>`).join("")}</div></div>
+    <p class="empty" style="margin-top:16px">Tap any stage or topic on the left to see what to learn, a real-world example and a project to build.</p>`;
+  bindChips();
+}
+
+function select(si, ti){
+  selected = [si, ti];
+  document.querySelectorAll(".shead,.node").forEach(e => e.classList.remove("sel"));
+  const track = TRACKS[current], s = track.stages[si], done = store.get(key());
+  if(ti === null){
+    document.querySelector(`.shead[data-si="${si}"]`)?.classList.add("sel");
+    $("detail").innerHTML = `<div class="crumb">${track.label} › Stage ${si+1}</div>
+      <h2>${s.icon} ${esc(s.title)}</h2><p class="lead">${esc(s.desc)}</p>
+      <div class="sec"><h3>Topics in this stage</h3><div class="chips">${s.topics.map((t,i)=>`<span class="chip" data-si="${si}" data-ti="${i}">${done[si+"-"+i]?"✅":"⬜"} ${esc(t.name)}</span>`).join("")}</div></div>
+      <div class="actions">${si>0?`<button class="btn g" id="prev">← Previous stage</button>`:""}${si<track.stages.length-1?`<button class="btn p" id="next">Next stage →</button>`:""}</div>`;
+    $("prev") && ($("prev").onclick = () => openStage(si-1));
+    $("next") && ($("next").onclick = () => openStage(si+1));
+  } else {
+    const t = s.topics[ti], k = si+"-"+ti;
+    document.querySelector(`.node[data-si="${si}"][data-ti="${ti}"]`)?.classList.add("sel");
+    $("detail").innerHTML = `<div class="crumb">${track.label} › ${esc(s.title)}</div>
+      <h2>${esc(t.name)}</h2><p class="lead">${esc(t.why)}</p>
+      <div class="sec"><h3>What to learn</h3><ul>${t.learn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="sec"><h3>Real-world example</h3><div class="example">${esc(t.example)}</div></div>
+      <div class="sec"><h3>Build this</h3><ul><li>🛠️ ${esc(t.build)}</li></ul></div>
+      <div class="actions"><button class="btn p" id="toggle">${done[k]?"Mark as not done":"✓ Mark as done"}</button>
+      <button class="btn g" id="up">↑ Back to stage</button></div>`;
+    $("toggle").onclick = () => { const d = store.get(key()); d[k] = !d[k]; store.set(key(), d); render(); };
+    $("up").onclick = () => select(si, null);
+  }
+  bindChips();
+}
+
+function openStage(si){
+  document.querySelector(`.stage[data-si="${si}"]`)?.classList.add("open");
+  select(si, null);
+}
+
+function bindChips(){
+  $("detail").querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    const si = +c.dataset.si, ti = c.dataset.ti === undefined ? null : +c.dataset.ti;
+    document.querySelector(`.stage[data-si="${si}"]`)?.classList.add("open");
+    select(si, ti);
+  });
+}
+
+function filter(){
+  const q = $("search").value.trim().toLowerCase(), track = TRACKS[current];
+  document.querySelectorAll(".stage").forEach(st => {
+    const si = +st.dataset.si, s = track.stages[si]; let any = false;
+    st.querySelectorAll(".node").forEach(n => {
+      const t = s.topics[+n.dataset.ti];
+      const hay = [t.name, t.why, t.example, t.build, ...t.learn, s.title].join(" ").toLowerCase();
+      const hit = !q || hay.includes(q); n.classList.toggle("hide", !hit); any = any || hit;
+    });
+    st.classList.toggle("hide", !any);
+    if(q && any) st.classList.add("open");
+  });
+}
+
+$("search").oninput = filter;
+$("expand").onclick = () => document.querySelectorAll(".stage").forEach(s => s.classList.add("open"));
+$("collapse").onclick = () => document.querySelectorAll(".stage").forEach(s => s.classList.remove("open"));
+$("reset").onclick = () => { if(confirm("Reset progress for this roadmap?")){ store.set(key(), {}); render(); } };
+
+const hash = location.hash.replace("#","");
+if(TRACKS[hash]) current = hash;
+render();
+</script>
+</body>
+</html>

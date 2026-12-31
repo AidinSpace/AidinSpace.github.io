@@ -35,10 +35,10 @@ a{color:inherit}
 .logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#070a14;flex:none}
 .brand{font-weight:800;font-size:15px;white-space:nowrap}
 .brand small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
-.tnav{display:flex;gap:4px;margin-left:18px}
+.tnav{display:flex;gap:4px;margin-left:18px;margin-right:auto}
 .tnav a{font-size:13px;text-decoration:none;color:var(--soft);padding:6px 10px;border-radius:9px}
 .tnav a:hover{background:var(--card2);color:var(--text)}
-.ring{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.ring{margin-left:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
 .ring svg{width:40px;height:40px;transform:rotate(-90deg)}
 .ring b{color:var(--text)}
 @media(max-width:860px){.tnav{display:none}}
@@ -214,6 +214,19 @@ ul.q li::before{content:"?";width:20px;height:20px;margin-top:1px;border-radius:
 .so a{text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .so a:hover{border-color:var(--c2)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
+
+.starbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#fde68a,#fbbf24);color:#1a1300;box-shadow:0 8px 24px -10px rgba(251,191,36,.8);transition:transform .15s}
+.starbtn:hover{transform:translateY(-2px)}
+.starbtn .sc{background:rgba(26,19,0,.15);border-radius:8px;padding:1px 8px;font-size:13px}
+.starbtn.sm{font-size:13px;padding:8px 12px}
+.top .starbtn{margin-left:10px}
+@media(max-width:640px){.top .starbtn .lbl{display:none}}
+.starpop{position:fixed;right:20px;bottom:20px;z-index:98;max-width:330px;background:#111830;border:1px solid rgba(251,191,36,.45);border-radius:18px;padding:18px;box-shadow:0 20px 50px -15px rgba(0,0,0,.7);transform:translateY(160%);transition:transform .4s}
+.starpop.show{transform:none}
+.starpop h4{font-size:16px;margin-bottom:4px}
+.starpop p{font-size:13.5px;color:var(--soft);margin-bottom:12px}
+.starpop .x{position:absolute;top:8px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+@media(max-width:640px){.starpop{left:12px;right:12px;max-width:none;bottom:12px}}
 .hide{display:none!important}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--text);color:#070a14;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;transition:transform .3s;z-index:99}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -230,6 +243,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
   <nav class="tnav">
     <a href="#what">What is an FDE</a><a href="#journey">Roadmap</a><a href="#playbook">Field playbook</a><a href="#faq">FAQ</a><a href="../">All roadmaps</a>
   </nav>
+  <a class="starbtn sm" href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-star>⭐ <span class="lbl">Star</span> <span class="sc" data-sc>★</span></a>
   <div class="ring" title="Your progress">
     <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="15.5" fill="none" stroke="url(#rg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" style="transition:stroke-dashoffset .5s"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs></svg>
     <div><b id="pct">0%</b><br><span id="cnt">0 / 35 steps</span></div>
@@ -244,6 +258,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
     <div class="cta">
       <a class="btn p" href="#journey">🚀 Start the roadmap</a>
       <a class="btn g" href="#start">🧭 Find my starting point</a>
+      <a class="starbtn " href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-star>⭐ <span class="lbl">Love it? Star on GitHub</span> <span class="sc" data-sc>★</span></a>
     </div>
     <div class="stats">
       <div class="stat"><b>7</b><span>Phases</span></div>
@@ -313,6 +328,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
 
   <section class="finish">
     <h2>Learn this with me, one step at a time 🚀</h2>
+    <p style="margin-bottom:16px">If this roadmap helped you, a ⭐ on GitHub is the best way to say thanks. It helps more people find it.</p>
+    <a class="starbtn " href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-star>⭐ <span class="lbl">Star this roadmap on GitHub</span> <span class="sc" data-sc>★</span></a>
     <p>I break down every phase of this roadmap into simple, visual explainers with real-world examples. Follow along and tag me when you complete a phase.</p>
     <div class="so">
       <a href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener">📸 Instagram</a>
@@ -324,6 +341,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
   <footer>Made with care by AidinSpace · AI · Innovation · Distinct · Ideal · Narrative<br>Your progress is saved privately in this browser.</footer>
 </main>
 <div class="toast" id="toast"></div>
+<div class="starpop" id="starpop"><button class="x" id="spx" aria-label="Close">×</button><h4>⭐ Enjoying the roadmap?</h4><p>You've completed a few steps already! If it's helping you, a star on GitHub takes one tap, shows your support and helps others find it.</p><a class="starbtn " href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-star>⭐ <span class="lbl">Star on GitHub</span> <span class="sc" data-sc>★</span></a></div>
 
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
@@ -383,7 +401,7 @@ function stepHTML(p, i, s, j, done, crit){
           <div class="box"><h4>🎤 Interview questions to practise</h4><ul class="dots q">${s.iq.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
         </div>
       </div>
-      <div class="foot"><button class="mark" data-k="${k}">${done[k] ? "↺ Mark as not done" : "✓ Mark step complete"}</button><button class="share" data-k="${k}">🔗 Copy link to this step</button></div>
+      <div class="foot"><button class="mark" data-k="${k}">${done[k] ? "↺ Mark as not done" : "✓ Mark step complete"}</button><button class="share" data-k="${k}">🔗 Copy link to this step</button><a class="share" href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" style="text-decoration:none">⭐ Found this useful? Star the roadmap</a></div>
     </div>
   </article>`;
 }
@@ -412,6 +430,7 @@ function progress(done){
   $("pct").textContent = pct + "%"; $("cnt").textContent = `${n} / ${TOTAL} steps`;
   $("ringc").style.strokeDashoffset = 97.4 * (1 - n/TOTAL);
   $("cele").classList.toggle("show", n === TOTAL);
+  if (typeof maybePop === "function") maybePop(done);
 }
 
 function bind(){
@@ -464,6 +483,21 @@ document.querySelectorAll(".scard").forEach(c => c.onclick = () => {
 $("play").innerHTML = (window.PLAYBOOK || []).map(p => `<div class="pcard"><div class="e">${p[0]}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join("");
 $("faqs").innerHTML = (window.FAQ || []).map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 
+
+function stars(){
+  fetch("https://api.github.com/repos/AidinSpace/aidinspace.github.io").then(r => r.ok ? r.json() : null).then(d => {
+    if (d && typeof d.stargazers_count === "number") document.querySelectorAll("[data-sc]").forEach(e => e.textContent = d.stargazers_count.toLocaleString());
+  }).catch(() => {});
+}
+function maybePop(done){
+  let seen = false; try { seen = localStorage.getItem("aidin-starpop") === "1"; } catch(e){ seen = mem.pop; }
+  const n = Object.values(done).filter(Boolean).length;
+  if (!seen && n >= 3){ setTimeout(() => $("starpop").classList.add("show"), 2200); }
+}
+function closePop(){ $("starpop").classList.remove("show"); mem.pop = true; try { localStorage.setItem("aidin-starpop","1"); } catch(e){} }
+$("spx").onclick = closePop;
+document.querySelectorAll("#starpop [data-star]").forEach(a => a.addEventListener("click", closePop));
+stars();
 render();
 const h = location.hash.match(/^#step-(\d+-\d+)$/);
 if (h){ const el = document.querySelector(`.step[data-k="${h[1]}"]`); if (el){ el.classList.add("open"); setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 50); } }

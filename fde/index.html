@@ -227,6 +227,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
 .starpop p{font-size:13.5px;color:var(--soft);margin-bottom:12px}
 .starpop .x{position:absolute;top:8px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
 @media(max-width:640px){.starpop{left:12px;right:12px;max-width:none;bottom:12px}}
+
+.helpful{cursor:pointer;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(244,114,182,.45);color:#f9a8d4}
+.helpful.on{background:rgba(244,114,182,.18);color:#fff}
+.phasepop{position:fixed;left:50%;top:50%;z-index:99;width:min(440px,calc(100% - 28px));transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:.3s;background:#111830;border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.phasepop.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.phasepop .big{font-size:44px}
+.phasepop h3{font-size:21px;margin:6px 0}
+.phasepop p{color:var(--soft);font-size:14.5px;margin-bottom:16px}
+.phasepop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.phasepop .row a,.phasepop .row button{font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.phasepop .x{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer}
+.signup{margin:46px 0 0;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;border-radius:26px;padding:30px;background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(19,26,48,.7));border:1px solid rgba(34,211,238,.3)}
+@media(max-width:760px){.signup{grid-template-columns:1fr}}
+.signup h2{font-size:clamp(22px,3vw,30px);font-weight:800}
+.signup p{color:var(--soft);margin-top:6px}
+.signup ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.signup .acts{display:grid;gap:10px}
 .hide{display:none!important}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--text);color:#070a14;font-weight:700;font-size:14px;padding:11px 18px;border-radius:12px;transition:transform .3s;z-index:99}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -326,6 +343,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
     <div class="faq" id="faqs"></div>
   </section>
 
+  <section class="signup" id="signup">
+    <div><div class="kicker">Stay in the loop</div><h2>Get new roadmaps and guides first 📬</h2>
+      <p>Bookmarks get lost. Join the list and I'll send you each new roadmap, free resource and course launch. No spam, unsubscribe anytime.</p>
+      <ul><li>✅ New roadmaps (AI Zero → Expert, more coming)</li><li>✅ Step-by-step video explainers</li><li>✅ Early access to my upcoming course</li></ul></div>
+    <div class="acts">
+      <a class="btn p" id="signupBtn" href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener" style="justify-content:center">📬 Join the free list</a>
+      <a class="btn g" href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener" style="justify-content:center" data-track="follow-instagram">📸 Follow on Instagram</a>
+      <a class="btn g" href="https://youtube.com/@aidinspace" target="_blank" rel="noopener" style="justify-content:center" data-track="follow-youtube">▶️ Subscribe on YouTube</a>
+    </div>
+  </section>
+
   <section class="finish">
     <h2>Learn this with me, one step at a time 🚀</h2>
     <p style="margin-bottom:16px">If this roadmap helped you, a ⭐ on GitHub is the best way to say thanks. It helps more people find it.</p>
@@ -341,13 +369,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 50px}
   <footer>Made with care by AidinSpace · AI · Innovation · Distinct · Ideal · Narrative<br>Your progress is saved privately in this browser.</footer>
 </main>
 <div class="toast" id="toast"></div>
+<div class="phasepop" id="phasepop" role="dialog" aria-live="polite"><button class="x" id="ppx" aria-label="Close">×</button>
+  <div class="big" id="ppIcon">🏆</div><h3 id="ppTitle">Phase complete!</h3>
+  <p id="ppText">Amazing progress. Follow along for the video explainer of the next phase, and share your win.</p>
+  <div class="row">
+    <a href="https://www.instagram.com/codeit_with_aidinspace/" target="_blank" rel="noopener" data-track="phase-follow-instagram">📸 Follow on Instagram</a>
+    <a href="https://youtube.com/@aidinspace" target="_blank" rel="noopener" data-track="phase-follow-youtube">▶️ YouTube</a>
+    <a href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-track="phase-star">⭐ Star</a>
+    <button id="ppNext">Next phase →</button>
+  </div></div>
+
 <div class="starpop" id="starpop"><button class="x" id="spx" aria-label="Close">×</button><h4>⭐ Enjoying the roadmap?</h4><p>You've completed a few steps already! If it's helping you, a star on GitHub takes one tap, shows your support and helps others find it.</p><a class="starbtn " href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" data-star>⭐ <span class="lbl">Star on GitHub</span> <span class="sc" data-sc>★</span></a></div>
 
+<script src="../site-config.js"></script>
 <script src="data-1.js"></script>
 <script src="data-2.js"></script>
 <script>
 (function(){
-const P = window.PHASES, KEY = "aidin-fde-v2", CKEY = "aidin-fde-v2-crit", mem = {};
+const P = window.PHASES, KEY = "aidin-fde-v2", CKEY = "aidin-fde-v2-crit", LKEY = "aidin-fde-likes", mem = {};
 const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e){ return mem[k] || {}; } };
 const save = (k,v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -360,6 +399,7 @@ let level = "all", hideDone = false;
 function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1800); }
 
 function stepHTML(p, i, s, j, done, crit){
+  const likes = load(LKEY);
   const k = i + "-" + j, n = (i+1) + "." + (j+1);
   return `<article class="step ${done[k] ? "done" : ""}" id="step-${k}" data-k="${k}" data-lv="${s.lvl}">
     <div class="sh"><span class="sn">${done[k] ? "✓ " : ""}${n}</span>
@@ -401,7 +441,7 @@ function stepHTML(p, i, s, j, done, crit){
           <div class="box"><h4>🎤 Interview questions to practise</h4><ul class="dots q">${s.iq.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
         </div>
       </div>
-      <div class="foot"><button class="mark" data-k="${k}">${done[k] ? "↺ Mark as not done" : "✓ Mark step complete"}</button><button class="share" data-k="${k}">🔗 Copy link to this step</button><a class="share" href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" style="text-decoration:none">⭐ Found this useful? Star the roadmap</a></div>
+      <div class="foot"><button class="mark" data-k="${k}">${done[k] ? "↺ Mark as not done" : "✓ Mark step complete"}</button><button class="helpful ${likes[k] ? "on" : ""}" data-k="${k}" data-n="${esc(s.t)}">${likes[k] ? "❤️ Marked helpful" : "🤍 This step was helpful"}</button><button class="share" data-k="${k}">🔗 Copy link to this step</button><a class="share" href="https://github.com/AidinSpace/aidinspace.github.io" target="_blank" rel="noopener" style="text-decoration:none">⭐ Found this useful? Star the roadmap</a></div>
     </div>
   </article>`;
 }
@@ -445,6 +485,11 @@ function bind(){
     const open = [...document.querySelectorAll(".step.open")].map(e => e.dataset.k), y = window.scrollY;
     render(); open.forEach(o => document.querySelector(`.step[data-k="${o}"]`)?.classList.add("open")); window.scrollTo(0, y);
     toast(d[k] ? "🎉 Step complete. Keep going!" : "Step marked as not done");
+    if (d[k]){
+      window.aidinTrack && aidinTrack("step-done-" + k, "Completed step " + k);
+      const pi = +k.split("-")[0], ph = P[pi];
+      if (ph.steps.every((_,j) => d[pi+"-"+j])) phaseDone(pi);
+    }
   });
   document.querySelectorAll(".crit input").forEach(c => c.onchange = () => { const d = load(CKEY); d[c.dataset.c] = c.checked; save(CKEY, d); });
   document.querySelectorAll(".share").forEach(b => b.onclick = () => {
@@ -492,12 +537,42 @@ function stars(){
 function maybePop(done){
   let seen = false; try { seen = localStorage.getItem("aidin-starpop") === "1"; } catch(e){ seen = mem.pop; }
   const n = Object.values(done).filter(Boolean).length;
-  if (!seen && n >= 3){ setTimeout(() => $("starpop").classList.add("show"), 2200); }
+  if (!seen && n >= 3){ clearTimeout(maybePop.t); maybePop.t = setTimeout(() => { if (!$("phasepop").classList.contains("show")) $("starpop").classList.add("show"); }, 2200); }
 }
 function closePop(){ $("starpop").classList.remove("show"); mem.pop = true; try { localStorage.setItem("aidin-starpop","1"); } catch(e){} }
 $("spx").onclick = closePop;
 document.querySelectorAll("#starpop [data-star]").forEach(a => a.addEventListener("click", closePop));
 stars();
+
+function phaseDone(i){
+  const p = P[i], last = i === P.length - 1;
+  $("ppIcon").textContent = last ? "🚀" : p.icon;
+  $("ppTitle").textContent = last ? "You finished the whole roadmap!" : `Phase ${i+1} complete: ${p.title}!`;
+  $("ppText").textContent = last ? "You're ready to apply for FDE roles. Share your win and tag me, I'd love to celebrate with you." : "Amazing progress. Follow along for the video explainer of the next phase, and share your win.";
+  $("ppNext").style.display = last ? "none" : "";
+  $("ppNext").onclick = () => { closePP(); document.querySelector(`#phase-${i+1} .step`)?.classList.add("open"); document.getElementById("phase-"+(i+1)).scrollIntoView({behavior:"smooth"}); };
+  clearTimeout(maybePop.t); $("starpop").classList.remove("show");
+  setTimeout(() => $("phasepop").classList.add("show"), 600);
+  window.aidinTrack && aidinTrack("phase-done-" + (i+1), "Completed phase " + (i+1));
+}
+function closePP(){ $("phasepop").classList.remove("show"); }
+$("ppx").onclick = closePP;
+document.addEventListener("click", e => {
+  const h = e.target.closest(".helpful");
+  if (h){
+    const d = load(LKEY), k = h.dataset.k; d[k] = !d[k]; save(LKEY, d);
+    h.classList.toggle("on", d[k]); h.textContent = d[k] ? "❤️ Marked helpful" : "🤍 This step was helpful";
+    if (d[k]){ toast("❤️ Thanks for the feedback!"); window.aidinTrack && aidinTrack("helpful-" + k, "Helpful: " + h.dataset.n); }
+    return;
+  }
+  const t = e.target.closest("[data-track],[data-star]");
+  if (t && window.aidinTrack) aidinTrack(t.dataset.track || "click-star", t.textContent.trim());
+});
+(function(){
+  const u = (window.AIDIN_CONFIG || {}).signupUrl, b = $("signupBtn");
+  if (u){ b.href = u; b.dataset.track = "email-signup"; }
+  else { b.textContent = "📬 Follow for new roadmaps"; b.dataset.track = "signup-fallback-instagram"; }
+})();
 render();
 const h = location.hash.match(/^#step-(\d+-\d+)$/);
 if (h){ const el = document.querySelector(`.step[data-k="${h[1]}"]`); if (el){ el.classList.add("open"); setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 50); } }
